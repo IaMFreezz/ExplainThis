@@ -1,0 +1,14 @@
+{
+  "name": "explainthis",
+  "version": "1.5.3",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "node server/index.js --demo",
+    "test": "node --test tests/api.test.js tests/provider.test.js",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "test:live": "node tests/live-smoke.mjs"
+  }
+}

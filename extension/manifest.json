@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "ExplainThis",
+  "version": "1.5.3",
+  "description": "Пояснює виділений текст з урахуванням контексту вебсторінки.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "contextMenus", "scripting", "sidePanel", "storage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["capture.js"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Відкрити ExplainThis", "default_icon": "icon-32.png" },
+  "icons": { "32": "icon-32.png", "128": "icon-128.png" },
+  "side_panel": { "default_path": "panel.html" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:8765"
+  }
+}

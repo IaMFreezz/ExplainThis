@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local credentials, browser profiles and generated packages
+*.pem
+*.key
+.chrome-profile/
+.edge-profile/
+test-results/
+*.crx
+*.zip

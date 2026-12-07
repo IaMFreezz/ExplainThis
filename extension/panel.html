@@ -1,0 +1,170 @@
+
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExplainThis</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity">
+      <img width="40" height="40" src="icon-32.png" alt="">
+      <div><h1>ExplainThis</h1><span id="mode" class="mode" aria-live="polite">Перевіряємо сервер…</span></div>
+    </div>
+    <div class="zoom" role="group" aria-label="Розмір тексту">
+      <button type="button" id="zoom-out" title="Зменшити текст" aria-label="Зменшити текст">−</button>
+      <button type="button" id="zoom-in" title="Збільшити текст" aria-label="Збільшити текст">+</button>
+    </div>
+  </header>
+  <nav class="views" aria-label="Розділи">
+    <button type="button" class="view-button" data-view="explain" aria-pressed="true">Пояснення</button>
+    <button type="button" class="view-button" data-view="history" aria-pressed="false">Історія</button>
+    <button type="button" class="view-button" data-view="settings" aria-pressed="false">Налаштування</button>
+  </nav>
+
+  <main>
+    <section id="explain-view">
+      <section id="empty" class="empty">
+        <h2 id="empty-title">Що пояснити?</h2>
+        <p id="empty-help">Виділіть текст на сторінці. Для швидкого запуску виберіть «Пояснити з ExplainThis» у меню виділення або посилання.</p>
+      </section>
+
+      <form id="explain-form" hidden>
+        <section class="source">
+          <div id="source-page" class="page-source" hidden>
+            <strong id="source-title"></strong>
+            <a id="source-url" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <h2>Текст для пояснення</h2>
+          <p id="selection" class="source-text" tabindex="0"></p>
+          <details id="context-box" hidden><summary>Сусідній текст</summary><p id="context"></p></details>
+        </section>
+        <fieldset>
+          <legend>Рівень пояснення</legend>
+          <div class="levels">
+            <label><input type="radio" name="level" value="simple"><span>Простий</span></label>
+            <label><input type="radio" name="level" value="standard" checked><span>Стандартний</span></label>
+            <label><input type="radio" name="level" value="detailed"><span>Детальний</span></label>
+          </div>
+        </fieldset>
+        <div class="buttons">
+          <button id="explain-button" class="primary" type="submit">Пояснити</button>
+          <button id="cancel-button" class="secondary" type="button" hidden>Скасувати</button>
+        </div>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      <div id="answer-loading" class="answer-loading" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+
+      <section id="response" class="response" hidden>
+        <header class="answer-head">
+          <h2>Пояснення</h2>
+          <button id="copy-answer" type="button" class="secondary answer-copy" aria-live="polite">Копіювати текст</button>
+        </header>
+        <div class="subtext answer-meta">
+          <time id="answer-time" hidden></time>
+          <span id="answer-meta" hidden></span>
+        </div>
+        <details id="page-evidence" class="page-evidence" hidden>
+          <summary id="evidence-label"></summary>
+          <p id="evidence-text"></p>
+        </details>
+        <div id="answer" class="prose answer-scroll" tabindex="0" aria-label="Текст пояснення"></div>
+        <p id="answer-note" class="subtext" hidden></p>
+      </section>
+
+      <section id="follow-area" hidden>
+        <div id="thread" aria-live="polite"></div>
+        <div id="live-composer">
+          <form id="follow-form" class="follow">
+            <label for="question">Уточнювальне запитання</label>
+            <div id="reply-target" class="reply-target" hidden>
+              <span id="reply-target-text"></span>
+              <button id="reply-clear" class="text-button" type="button" aria-label="Скасувати вибір відповіді">×</button>
+            </div>
+            <div class="quick-actions" aria-label="Швидкі уточнення">
+              <button type="button" class="quick-question" data-question="Поясни це на одному конкретному прикладі.">Покажи приклад</button>
+              <button type="button" class="quick-question" data-level="simple" data-question="Поясни те саме простішими словами, як людині, яка вперше чує про це.">Поясни простіше</button>
+              <button type="button" class="quick-question" data-level="detailed" data-question="Поясни детальніше: як це працює, чому це важливо і в чому часто помиляються?">Поясни детальніше</button>
+              <button type="button" class="quick-question" data-level="simple" data-question="Підсумуй головне двома короткими реченнями.">Підсумуй головне</button>
+            </div>
+            <textarea id="question" rows="2" maxlength="500" placeholder="Наприклад, як це працює на практиці?"></textarea>
+            <div class="follow-actions">
+              <button id="follow-button" class="secondary" type="submit">Запитати</button>
+              <button id="follow-cancel" class="text-button" type="button" hidden>Скасувати</button>
+            </div>
+            <p id="follow-status" class="status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <section id="history-view" hidden>
+      <div id="history-list-view">
+        <h2>Історія пояснень</h2>
+        <label class="visually-hidden" for="history-search">Пошук в історії</label>
+        <input id="history-search" class="history-search" type="search" placeholder="Знайти фразу або сторінку">
+        <p id="history-state" class="subtext" role="status"></p>
+        <ul id="history-list"></ul>
+      </div>
+      <article id="history-detail" hidden>
+        <button id="history-back" class="text-button" type="button">← До історії</button>
+        <p id="detail-meta" class="subtext"></p>
+        <section class="source">
+          <div id="detail-page" class="page-source" hidden><strong id="detail-title"></strong><a id="detail-url" target="_blank" rel="noopener noreferrer"></a></div>
+          <h2>Текст для пояснення</h2><p id="detail-selection" class="source-text" tabindex="0"></p>
+        </section>
+        <section class="response">
+          <header class="answer-head">
+            <h2>Пояснення</h2>
+            <button id="copy-detail-answer" type="button" class="secondary answer-copy" aria-live="polite">Копіювати текст</button>
+          </header>
+          <div class="subtext answer-meta"><time id="detail-answer-time" hidden></time></div>
+          <div id="detail-answer" class="prose answer-scroll" tabindex="0" aria-label="Збережене пояснення"></div>
+        </section>
+        <div id="detail-thread" aria-live="polite"></div>
+        <div id="history-composer"></div>
+      </article>
+    </section>
+
+    <section id="settings-view" hidden>
+      <h2>Налаштування</h2>
+      <section class="setting-card" aria-labelledby="appearance-title">
+        <h3 id="appearance-title">Вигляд</h3>
+        <label for="font-size">Розмір тексту <output id="font-value" for="font-size"></output></label>
+        <input type="range" id="font-size" min="14" max="28" step="1">
+        <label for="theme">Тема</label>
+        <select id="theme"><option value="system">Як у системі</option><option value="light">Світла</option><option value="dark">Темна</option></select>
+        <label class="check"><input id="decorative-accents" type="checkbox"> Емодзі та символи в поясненнях</label>
+      </section>
+      <section class="setting-card" aria-labelledby="behavior-title">
+        <h3 id="behavior-title">Пояснення</h3>
+        <label for="default-level">Рівень за замовчуванням</label>
+        <select id="default-level"><option value="simple">Простий</option><option value="standard">Стандартний</option><option value="detailed">Детальний</option></select>
+        <label class="check"><input id="auto-explain" type="checkbox"> Автоматично пояснювати виділене</label>
+        <p class="subtext">Поки панель відкрита, нове виділення може автоматично запускати запит до Groq.</p>
+        <label class="check"><input id="page-context" type="checkbox"> Ураховувати ширший контекст сторінки</label>
+        <p class="subtext">Для коротких сторінок враховується весь видимий текст. Для довгих — релевантні уривки з усього документа.</p>
+        <label for="model-select">Модель Groq</label>
+        <select id="model-select"></select>
+        <p class="subtext">Автовибір використовує швидку модель для коротших відповідей і потужнішу для детальних.</p>
+        <label class="check"><input id="fallback-model" type="checkbox"> Використовувати резервну модель при збої</label>
+      </section>
+      <section class="setting-card" aria-labelledby="history-settings-title">
+        <h3 id="history-settings-title">Історія</h3>
+        <label class="check"><input id="save-history" type="checkbox"> Зберігати пояснення й уточнення</label>
+        <button id="clear-history" type="button" class="danger">Очистити історію</button>
+        <p id="settings-status" class="status" role="status" aria-live="polite" hidden></p>
+      </section>
+      <footer class="settings-footer">
+        <p id="extension-version"></p>
+        <p class="settings-copyright">© 2026 · ExplainThis · Усі права захищено</p>
+        <p>Розробник · Синиця Андрій</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
