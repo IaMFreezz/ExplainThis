@@ -38,7 +38,7 @@ ExplainThis — навчальне розширення для настільн�
 
 Потрібні **Windows**, **Google Chrome 116+ або Microsoft Edge** та [Node.js 22 або новіший](https://nodejs.org/en/download). Для Node.js завантажте інсталятор Windows і пройдіть встановлення з типовими параметрами.
 
-1. Завантажте [ExplainThis-1.7.0-Windows.zip](https://github.com/IaMFreezz/ExplainThis/releases/download/v1.7.0/ExplainThis-1.7.0-Windows.zip) із GitHub Releases. Саме цей архів містить готовий інсталятор.
+1. Завантажте [ExplainThis-1.7.1-Windows.zip](https://github.com/IaMFreezz/ExplainThis/releases/download/v1.7.1/ExplainThis-1.7.1-Windows.zip) із GitHub Releases. Він містить готовий інсталятор, розширення та файли сервера. Тести й файли збірки доступні у вихідному коді на GitHub.
 2. У Провіднику натисніть правою кнопкою на ZIP і виберіть **Видобути все**.
 3. Відкрийте розпаковану папку з файлом `ExplainThis-Setup.exe` і папками `extension` та `server`. Залиште цю папку в постійному місці, оскільки браузер і помічник використовують її файли.
 

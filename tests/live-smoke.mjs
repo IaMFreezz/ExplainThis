@@ -1,16 +1,9 @@
 
 import assert from 'node:assert/strict';
-import { loadEnvFile } from 'node:process';
-import { fileURLToPath } from 'node:url';
 import { createGroqProvider } from '../server/provider.js';
 
-try {
-  loadEnvFile(fileURLToPath(new URL('../.env', import.meta.url)));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
 const key = process.env.GROQ_API_KEY?.trim();
-if (!key) throw new Error('Set GROQ_API_KEY in .env before running the live test.');
+if (!key) throw new Error('Set the GROQ_API_KEY environment variable before running the live test.');
 
 const provider = createGroqProvider({ key });
 const concepts = { text: 'ключ', level: 'standard', accents: false, model: 'auto', fallback: true };

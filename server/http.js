@@ -96,7 +96,7 @@ function validate(data, followUp) {
 
 export function createApi({ provider, mode, allowedOrigin }) {
   if (mode === 'groq' && !extensionOrigin.test(allowedOrigin ?? '')) {
-    throw new Error('Укажіть EXPLAINTHIS_EXTENSION_ORIGIN=chrome-extension://ID у файлі .env.');
+    throw new Error('Укажіть EXPLAINTHIS_EXTENSION_ORIGIN=chrome-extension://ID для локального API.');
   }
   return createServer({ requestTimeout: 25_000, headersTimeout: 10_000 }, async (request, response) => {
     const origin = request.headers.origin ?? '';

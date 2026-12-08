@@ -1,21 +1,13 @@
 
-import { loadEnvFile } from 'node:process';
 import { createApi } from './http.js';
 import { createGroqProvider, demoProvider } from './provider.js';
 
 const native = process.argv.includes('--native');
 const demo = process.argv.includes('--demo');
-if (!native) {
-  try {
-    loadEnvFile();
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-  }
-}
 const key = process.env.GROQ_API_KEY?.trim();
 
 if (!demo && !key) {
-  console.error('Додайте GROQ_API_KEY у файл .env або запустіть npm run demo для тестового режиму.');
+  console.error('Перевірте збережений ключ у налаштуваннях ExplainThis і повторіть запуск.');
   process.exit(1);
 }
 

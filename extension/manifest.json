@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ExplainThis",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Пояснює виділений текст з урахуванням контексту вебсторінки.",
   "minimum_chrome_version": "116",
   "permissions": [
