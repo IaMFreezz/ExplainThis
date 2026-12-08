@@ -2,6 +2,10 @@
 
 ExplainThis — навчальне розширення для настільного Google Chrome. Виділіть слово або уривок на вебсторінці й отримайте пояснення українською в бічній панелі.
 
+## [⬇ Завантажити ExplainThis для Windows (.zip)](https://github.com/IaMFreezz/ExplainThis/releases/download/v1.7.1/ExplainThis-1.7.1-Windows.zip)
+
+Готовий комплект для Chrome та Edge містить розширення, сервер і `ExplainThis-Setup.exe`. Розпакуйте ZIP і дотримуйтеся [інструкції зі встановлення](#як-встановити-розширення-explainthis).
+
 ## Можливості ExplainThis
 
 ### Пояснення тексту
