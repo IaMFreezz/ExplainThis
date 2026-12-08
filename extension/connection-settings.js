@@ -1,6 +1,6 @@
 const messages = {
-  'helper-missing': 'Помічник Windows ще не встановлено. Запустіть setup-windows.ps1 з папки проєкту.',
-  'helper-unavailable': 'Помічник Windows недоступний. Перевірте встановлення та ID розширення.',
+  'helper-missing': 'Помічник Windows ще не встановлено. Відкрийте ExplainThis-Setup.exe у папці проєкту.',
+  'helper-unavailable': 'Помічник Windows недоступний. Повторно відкрийте ExplainThis-Setup.exe та перевірте, чи завантажено нову версію розширення.',
   'helper-timeout': 'Помічник не встиг відповісти. Спробуйте ще раз.',
   'missing-key': 'Спочатку введіть і збережіть свій ключ Groq.',
   'invalid-format': 'Введіть повний ключ Groq без пробілів.',

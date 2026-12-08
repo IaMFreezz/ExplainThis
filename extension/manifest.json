@@ -1,22 +1,51 @@
 {
   "manifest_version": 3,
   "name": "ExplainThis",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Пояснює виділений текст з урахуванням контексту вебсторінки.",
   "minimum_chrome_version": "116",
-  "permissions": ["activeTab", "contextMenus", "nativeMessaging", "scripting", "sidePanel", "storage"],
-  "host_permissions": ["http://*/*", "https://*/*"],
-  "content_scripts": [{
-    "matches": ["http://*/*", "https://*/*"],
-    "js": ["capture.js"],
-    "all_frames": true,
-    "run_at": "document_idle"
-  }],
-  "background": { "service_worker": "background.js", "type": "module" },
-  "action": { "default_title": "Відкрити ExplainThis", "default_icon": "icon-32.png" },
-  "icons": { "32": "icon-32.png", "128": "icon-128.png" },
-  "side_panel": { "default_path": "panel.html" },
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "nativeMessaging",
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "capture.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Відкрити ExplainThis",
+    "default_icon": "icon-32.png"
+  },
+  "icons": {
+    "32": "icon-32.png",
+    "128": "icon-128.png"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:8765"
-  }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyp2UPLUFEXg4+CxWYbMEHHe1S4H6CCIS+pWK6nSo0QNmGndonsdWSgvmb2d1J9wMwIQv4MRyVwG5yGWVVuGJNKxZEi3t/UYI3wfL34ZbQEQDe9YobKOV5q1GzsYjWqeX+gy8OPG6kduiek4o5gMJYQlUsQOHNCoAcdlyuD/Fj9leN67ZemaE0SJQeUSa+ZTirN7fg+KfYmSGtkSjB1+TUXdHBGc24x5n+VvSpavWSKeLz14I6ZwSXFrOfX5VHRDVTSfpTVPlXV4AvMSJmNx+yxH2/BTmsTfmAKdvQY0VAe0USeuHRHEuXdhSDliCz8G6ig2oedYuI/IglifxXDjZJwIDAQAB"
 }
