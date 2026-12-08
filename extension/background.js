@@ -1,3 +1,4 @@
+import { requestLauncher } from './native-launcher.js';
 
 const explainMenu = 'explain-selection';
 const inProgress = new Map();
@@ -110,6 +111,10 @@ async function changeHistory(message) {
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   const panel = sender.url === chrome.runtime.getURL('panel.html');
   if (!panel) return;
+  if (message.type === 'native-launcher') {
+    requestLauncher(message).then(respond, () => respond({ code: 'helper-unavailable' }));
+    return true;
+  }
   if (message.type === 'prepare-page' || message.type === 'page-context') {
     const pageMessage = message.type === 'prepare-page'
       ? { type: 'capture-selection' }

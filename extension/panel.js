@@ -1,5 +1,6 @@
 
 import { linkUrl, renderMarkdown } from './markdown.js';
+import { initConnectionSettings } from './connection-settings.js';
 
 const $ = id => document.getElementById(id);
 const apiBase = 'http://127.0.0.1:8765/api/';
@@ -21,7 +22,7 @@ const initialModels = [
   { id: 'openai/gpt-oss-120b', label: 'GPT-OSS 120B · потужніша' }
 ];
 const emptyMessage = 'Виділіть текст на сторінці. Для швидкого запуску виберіть «Пояснити з ExplainThis» у меню виділення або посилання.';
-const serverMessage = 'Локальний сервер недоступний. Запустіть npm start або npm run demo й повторіть спробу.';
+const serverMessage = 'Локальний сервер недоступний. Запустіть його в налаштуваннях ExplainThis або через npm і повторіть спробу.';
 
 let preferences = { ...defaults };
 let prefQueue = Promise.resolve(), prefWrites = 0;
@@ -89,6 +90,7 @@ async function refreshMode() {
   if (check !== modeCheck) return;
   updateMode(result.mode);
   if (result.models) setModels(result.models);
+  return result.mode;
 }
 
 function levels() {
@@ -733,6 +735,8 @@ function reloadHistory() {
   void renderHistory().catch(() => { $('history-state').textContent = 'Не вдалося завантажити історію.'; });
 }
 
+const refreshConnection = initConnectionSettings({ showStatus, refreshMode });
+
 function showView(nextView) {
   if (nextView !== view && task?.which === 'ask') stopRequest();
   view = nextView;
@@ -743,6 +747,7 @@ function showView(nextView) {
   }
   if (nextView !== 'explain') clearTimeout(autoTimer);
   if (nextView === 'history') reloadHistory();
+  if (nextView === 'settings') refreshConnection();
 }
 
 for (const button of document.querySelectorAll('[data-view]')) {

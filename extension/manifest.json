@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "ExplainThis",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "Пояснює виділений текст з урахуванням контексту вебсторінки.",
   "minimum_chrome_version": "116",
-  "permissions": ["activeTab", "contextMenus", "scripting", "sidePanel", "storage"],
+  "permissions": ["activeTab", "contextMenus", "nativeMessaging", "scripting", "sidePanel", "storage"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "content_scripts": [{
     "matches": ["http://*/*", "https://*/*"],

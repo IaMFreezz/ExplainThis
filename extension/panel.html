@@ -132,6 +132,25 @@
 
     <section id="settings-view" hidden>
       <h2>Налаштування</h2>
+      <form id="connection-settings" class="setting-card" autocomplete="off" aria-labelledby="connection-title">
+        <h3 id="connection-title">Сервер і ключ Groq</h3>
+        <p class="subtext">Для запуску з панелі один раз установіть помічник через setup-windows.ps1 у папці проєкту.</p>
+        <label for="groq-key">Власний API-ключ Groq</label>
+        <input id="groq-key" type="password" maxlength="512" spellcheck="false" autocomplete="off"
+               aria-describedby="groq-key-state" placeholder="Вставте ключ із кабінету Groq">
+        <p id="groq-key-state" class="subtext">Перевіряємо сховище Windows…</p>
+        <div class="buttons connection-buttons">
+          <button type="submit" class="secondary">Зберегти ключ</button>
+          <button type="button" class="secondary" data-launcher-action="verify">Перевірити ключ</button>
+          <button type="button" class="danger" data-launcher-action="remove">Видалити ключ</button>
+        </div>
+        <div class="buttons connection-buttons">
+          <button type="button" class="primary" data-launcher-action="start" data-mode="groq">Запустити сервер</button>
+          <button type="button" class="secondary" data-launcher-action="start" data-mode="demo">Запустити демо</button>
+          <button type="button" class="secondary" data-launcher-action="stop">Зупинити</button>
+        </div>
+        <p id="connection-status" class="status" role="status" aria-live="polite" hidden></p>
+      </form>
       <section class="setting-card" aria-labelledby="appearance-title">
         <h3 id="appearance-title">Вигляд</h3>
         <label for="font-size">Розмір тексту <output id="font-value" for="font-size"></output></label>

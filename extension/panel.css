@@ -163,6 +163,9 @@ textarea { min-height: 64px; margin-bottom: 8px; resize: vertical; font-size: va
 .setting-card h3 { margin-bottom: 3px; }
 .setting-card input { accent-color: var(--accent); }
 .setting-card input[type="range"] { width: 100%; margin: 0; }
+.connection-buttons { flex-wrap: wrap; }
+#groq-key { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+#connection-status { margin: 4px 0 0; }
 .setting-card output { margin-inline-start: 4px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .check { display: flex; gap: 6px; align-items: baseline; }
 .check input { margin: 0; }

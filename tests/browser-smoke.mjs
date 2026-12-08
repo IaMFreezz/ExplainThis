@@ -157,6 +157,14 @@ try {
     };
     const idle = () => waitFor(() => panel.evaluate('!document.querySelector("#explain-button").disabled'), 'completed request');
 
+    await click('[data-view=settings]');
+    await waitFor(() => panel.evaluate('document.querySelector("#connection-settings").getAttribute("aria-busy") === "false"'), 'connection settings');
+    assert.equal(await panel.evaluate('document.querySelector("#groq-key").type'), 'password');
+    assert.ok(await panel.evaluate('Boolean(document.querySelector("[data-launcher-action=start][data-mode=groq]"))'));
+    await click('#connection-settings button[type=submit]');
+    assert.match(await text('#connection-status'), /введіть і збережіть/u);
+    await click('[data-view=explain]');
+
     assert.equal(await panel.evaluate('document.querySelector("#explain-form").hidden'), true);
     await choose('#database strong', '#context', 'бази даних');
     const answers = [];
